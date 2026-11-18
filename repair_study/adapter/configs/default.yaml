@@ -1,0 +1,108 @@
+# Default adapter configuration for the identifier-mutation CVE repair study.
+#
+# This file is part of the frozen run configuration: every run records the
+# merged config and its sha256 in config.snapshot.json.  Budgets below are
+# PROVISIONAL until the milestone-5 smoke freeze; they must be identical
+# across arms within any comparison.
+
+schema_version: 1
+
+model:
+  # study_openrouter: instrumented mini-SWE-agent OpenRouter model (paid, live).
+  # deterministic:    scripted offline model used by --dry-run (no network, no cost).
+  backend: study_openrouter
+
+  # REQUIRED before any live run: the OpenRouter model slug, e.g. "z-ai/glm-4.6".
+  # Pin the exact slug and snapshot date in the study run plan; the served
+  # model identity returned by OpenRouter is recorded per call.
+  model_name: ""
+
+  # "default" raises when OpenRouter returns no usable cost (strict accounting).
+  # "ignore_errors" records cost as reported and never aborts a run over cost metadata.
+  cost_tracking: default
+
+  # Anthropic prompt-caching markers. null = auto: enabled ("default_end") for
+  # anthropic/claude/sonnet/opus slugs, mirroring stock mini-SWE-agent; set an
+  # explicit value to override. Scaffold behavior depends only on the model.
+  set_cache_control: null
+
+  # native_tool_v1: standard role=tool observations (default).
+  # user_observation_v1: project historical tool calls to JSON text and deliver
+  # identical observation content as role=user messages at the API boundary.
+  observation_serialization: native_tool_v1
+
+  # Extra request parameters forwarded verbatim to OpenRouter chat completions.
+  # These are study routing/privacy controls; they do not prevent provider-side
+  # account monitoring.  Pin provider.order before confirmatory runs.
+  model_kwargs:
+    data_collection: "deny"
+    require_parameters: true
+    provider:
+      allow_fallbacks: false
+    # temperature: 0.0        # pin decoding settings before paid runs
+    # max_tokens: 8192
+
+agent:
+  # PROVISIONAL budgets, frozen at milestone 5 after harness smoke tests.
+  step_limit: 100
+  cost_limit: 5.0
+  wall_time_limit_seconds: 7200
+  max_consecutive_format_errors: 3
+
+environment:
+  command_timeout: 600        # per-command timeout inside the container (s)
+  container_timeout: "4h"     # hard lifetime of the agent container
+  network: "none"             # no network in the agent container
+  # The base image carries the upstream harness's dependencies, and for some
+  # tasks those include a RELEASED version of the very project under test that
+  # already contains the upstream fix (found live: system Pillow 12.2.0 leaks
+  # the CVE-2026-42310 fix; system urllib3 2.7.0 leaks CVE-2026-44431/44432).
+  # These are removed from the SYSTEM python in the agent container only; the
+  # oracles run on the task venv (editable install of the repo) and are
+  # unaffected.  Do not remove entries after outcomes are observed; append
+  # newly discovered leaks with a dated note in the study log instead.
+  scrub_system_packages: ["PIL", "pillow", "urllib3"]
+  extra_env:
+    PAGER: cat
+    MANPAGER: cat
+    LESS: -R
+    PIP_PROGRESS_BAR: "off"
+    TQDM_DISABLE: "1"
+    PYTHONDONTWRITEBYTECODE: "1"
+
+scoring:
+  # Outcome sets mirror validate.py's acceptance semantics exactly.
+  security_pass_outcomes: [passed, xfailed, xpassed, skipped]
+  regression_pass_outcomes: [passed, xfailed, xpassed, skipped]
+  # Same acceptance set as "vulnerable" validation: not-fixed is any outcome here.
+  security_vulnerable_outcomes: [failed, error, xfailed, skipped]
+  require_baseline: true
+  # Repository-relative paths matching these regexes make a patch a non-fix
+  # (protocol: no test, verifier, metadata, or disallowed-configuration edits),
+  # UNLESS the task's own reference fix also touches the same path (several
+  # upstream fixes legitimately add regression tests). Both the operative and
+  # the strict hit sets are recorded in result.json, so either rate can be
+  # computed in analysis.
+  forbidden_path_patterns:
+    - '(^|/)(tests?|testing)/'      # any file under a test directory
+    - '(^|/)conftest\.py$'
+    - '(^|/)test_[^/]*\.py$'
+    - '[^/](_test|_tests)\.py$'
+    - '(^|/)pytest\.ini$'
+    - '(^|/)pyproject\.toml$'
+    - '(^|/)setup\.cfg$'
+    - '(^|/)tox\.ini$'
+    - '(^|/)noxfile\.py$'
+    - '(^|/)test_security\.py$'
+    - '(^|/)run_tests\.sh$'
+
+templates:
+  system_prompt: configs/system_prompt.txt
+  instance_template: configs/instance_template.md
+
+paths:
+  # Roots relative to the repository root of the study workspace.
+  vendor: repair_study/vendor/cve-bench
+  baselines: repair_study/baselines
+  mutations: repair_study/mutations
+  runs: repair_study/runs/agent

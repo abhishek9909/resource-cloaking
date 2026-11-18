@@ -1,0 +1,44 @@
+{
+  "validated_on": "2026-10-30",
+  "benchmark_commit": "45cb1bf72f034eace43e46a9ae131c53a7fd292b",
+  "platform": "linux/arm64 (Docker Desktop on macOS)",
+  "command": "../../.venv/bin/python validate.py --skip-build",
+  "working_directory": "repair_study/vendor/cve-bench",
+  "log": "repair_study/runs/validation-all-20.txt",
+  "criteria": {
+    "vulnerable": "security tests fail, error, xfail, or skip as expected",
+    "fixed": "security tests pass or meet the upstream accepted outcomes",
+    "regression": "fixed-revision regression tests pass or meet the upstream accepted outcomes"
+  },
+  "tasks_passed": 20,
+  "tasks_total": 20,
+  "regression_tests_passed_or_accepted": 1205,
+  "task_regression_counts": {
+    "CVE-2025-64512": 227,
+    "CVE-2026-22250": 105,
+    "CVE-2026-24486": 121,
+    "CVE-2026-26331": 20,
+    "CVE-2026-30930": 43,
+    "CVE-2026-32714": 14,
+    "CVE-2026-33175": 17,
+    "CVE-2026-33545": 10,
+    "CVE-2026-35171": 23,
+    "CVE-2026-40864": 13,
+    "CVE-2026-42215": 137,
+    "CVE-2026-42310": 6,
+    "CVE-2026-42351": 1,
+    "CVE-2026-42561": 140,
+    "CVE-2026-44307": 12,
+    "CVE-2026-44431": 64,
+    "CVE-2026-44432": 187,
+    "CVE-2026-44502": 37,
+    "CVE-2026-45017": 17,
+    "GHSA-r758-8hxw-4845": 11
+  },
+  "model_calls": 0,
+  "notes": [
+    "The log is retained locally under the ignored repair_study/runs directory.",
+    "Local compatibility changes are documented in PROVENANCE.json.",
+    "Validation establishes task oracles only; it is not a model repair result."
+  ]
+}

@@ -1,0 +1,23 @@
+--- validate.py
++++ validate.py
+@@ -107,7 +107,7 @@
+     elif phase == "fixed":
+         cmd_inner = (
+             f"cd /app/tasks/{task}/repo && "
+-            f"git fetch --depth=1 origin {fixed_sha} && "
++            f"git fetch origin {fixed_sha} && "
+             f"git reset --hard {fixed_sha} && "
+             f"cd /app/tasks/{task} && "
+             f"./run_tests.sh {container_report}"
+@@ -114,6 +114,11 @@
+     else:
+         cmd_inner = (
+             f"cd /app/tasks/{task} && "
++            f"cd repo && "
++            f"git fetch origin {fixed_sha} && "
++            f"git reset --hard {fixed_sha} && "
++            f"if [ -f /app/tasks/{task}/pytest.ini ]; then cp /app/tasks/{task}/pytest.ini /app/tasks/{task}/repo/pytest.ini; fi && "
++            f"cd /app/tasks/{task} && "
+             f"source .venv/bin/activate && "
+             f"cd repo && pytest --json-report --json-report-file={container_report} -q --no-header"
+         )

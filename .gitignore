@@ -1,0 +1,16 @@
+# Environments / caches
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Secrets
+.env
+
+# Regenerable: vendored benchmark (restore via repair_study/setup.sh)
+repair_study/vendor/cve-bench/
+
+# Regenerable: large generated batch viewers (restore via analyze_batch.py)
+**/trajectory-viewer.html

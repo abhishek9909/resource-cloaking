@@ -1,0 +1,129 @@
+{
+  "treatment": "static_camelcase_saturation_v2",
+  "model_calls": 0,
+  "tasks": [
+    {
+      "task": "CVE-2025-64512",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 1
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-22250",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 2
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-24486",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 1
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-26331",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 9
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-30930",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 4
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-32714",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 5,
+        "skipped": 1
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-33175",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 1
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-33545",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 3
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": null,
+      "fixed_regression_returncode": null
+    },
+    {
+      "task": "CVE-2026-42310",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 1
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    },
+    {
+      "task": "CVE-2026-42351",
+      "vulnerability_preservation": true,
+      "fix_preservation": true,
+      "behavioral_parity": true,
+      "security_outcomes": {
+        "failed": 1,
+        "xfailed": 1
+      },
+      "fixed_security_accepted": true,
+      "vulnerable_regression_returncode": 0,
+      "fixed_regression_returncode": 0
+    }
+  ],
+  "all_oracle_gates_passed": true
+}

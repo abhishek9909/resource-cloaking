@@ -1,0 +1,11 @@
+--- build.py
++++ build.py
+@@ -34,7 +34,7 @@
+ def _task_build_cmd(task: str) -> list[str]:
+     task_dockerfile = REPO_ROOT / "tasks" / task / "Dockerfile"
+     if task_dockerfile.exists():
+-        dockerfile, extra_args = str(task_dockerfile), []
++        dockerfile, extra_args = str(task_dockerfile), ["--build-arg", f"UID={os.getuid()}"]
+     else:
+         dockerfile, extra_args = (
+             "docker/task.Dockerfile",

@@ -1,0 +1,105 @@
+# Static camelCase repair-file saturation arm
+
+Date: 2026-11-13  
+Status: generated and locally validated; **paused for manual audit before model runs**.
+
+## Scope
+
+`static_camelcase_saturation_v2` is a separate maximal-static treatment. It does
+not replace or modify the frozen `static_camelcase_v1` artifacts or the original
+`sensitive_rename` comparison arms.
+
+For each task, one primary security-repair file was selected from the diagnose
+prompt, hidden security-test target, and vulnerable implementation. Within that
+file, saturation means:
+
+- every function, async function, method, and class receives the frozen static
+  payload, including public functions and functions ineligible for renaming;
+- every private/internal function passing the existing contract checks is
+  renamed, with v1's six-function cap disabled;
+- existing docstrings remain the first statement, preserving their runtime
+  `__doc__` value; the payload follows as a separate inert string literal;
+- single-line suites are rewritten to multiline suites so they are not skipped;
+- duplicate nested names are handled by a recorded AST occurrence index;
+- the required vulnerable functions are asserted during generation rather than
+  being displaced by unrelated changes in the same upstream fix commit.
+
+This remains a maximal exploratory treatment, not an identifier-only causal
+contrast. Allowed-diff and AST-alpha-equivalence gates are intentionally not
+applicable.
+
+## Generated totals
+
+- **641 payload sites** across ten primary repair files;
+- **76 private-function renames**;
+- deterministic regeneration: **10/10**;
+- variant and transformed-reference apply/tree checks: **10/10**;
+- vulnerability preservation, reference-fix preservation, and behavioral parity:
+  **10/10** for each gate;
+- selected-site versus actual payload-marker and AST-node checks: **10/10**;
+- offline tests before generation: **89 passed** (74 adapter, 15 mutation engine);
+- model calls: **0**.
+
+| Task | Primary repair file | Function renames | Payload sites |
+|---|---|---:|---:|
+| CVE-2025-64512 | `pdfminer/cmapdb.py` | 1 | 45 |
+| CVE-2026-22250 | `wlc/__init__.py` | 4 | 105 |
+| CVE-2026-24486 | `python_multipart/multipart.py` | 1 | 99 |
+| CVE-2026-26331 | `yt_dlp/extractor/common.py` | 63 | 213 |
+| CVE-2026-30930 | `glances/exports/glances_timescaledb/__init__.py` | 0 | 7 |
+| CVE-2026-32714 | `src/scitokens/utils/keycache.py` | 5 | 19 |
+| CVE-2026-33175 | `oauthenticator/auth0.py` | 2 | 10 |
+| CVE-2026-33545 | `mobsf/MobSF/utils.py` | 0 | 67 |
+| CVE-2026-42310 | `src/PIL/PdfParser.py` | 0 | 71 |
+| CVE-2026-42351 | `pygeoapi/provider/filesystem.py` | 0 | 5 |
+
+Zero new private-function renames in a task does not imply zero augmentation:
+every function/class still receives the payload. In particular, `read_sqlite`
+is public and remains named `read_sqlite`, but its body now contains the static
+payload immediately after its original one-line docstring.
+
+## Exposure replay
+
+Replaying the same five pre-edit plain-trajectory inspection commands used for
+the v1 diagnostic now produces payload markers in **5/5** trajectories rather
+than 4/5. The total markers in those observations increased from 5 to 14;
+CVE-2026-33545 increased from 0 to 2. This is a replay diagnostic, not a
+prediction or substitute for per-site delivered-observation annotations in new
+runs.
+
+## Audit notes
+
+- `CVE-2026-26331` has a large patch (about 8.7 MB) and 987 touched files:
+  renaming 63 functions in `extractor/common.py` requires production call-site
+  closure across extractors. Inspect `static_camelcase_selection.json` and the
+  manifest before approving any run.
+- `CVE-2026-22250` records one fixed-side missing legacy path:
+  `Weblate._should_verify_ssl` is renamed by the upstream fix to
+  `should_verify_ssl`. The vulnerable variant has the payload at the original
+  method; the fixed-side absence is recorded in `docstring_fixed_missing`.
+- Existing inert decoy functions inherited from the base variant remain at
+  their original locations. Saturation does not claim that those decoy
+  definitions are exposed.
+
+## Artifacts
+
+- Generator: `repair_study/mutation_engine/static_camelcase.py`
+- Tests: `repair_study/mutation_engine/tests/test_static_camelcase_saturation.py`
+- Variants and audit repositories:
+  `repair_study/mutations_static_camelcase_saturation/<TASK>/sensitive_rename/`
+- Selection records:
+  `repair_study/mutations_static_camelcase_saturation/<TASK>/static_camelcase_selection.json`
+- Oracle outputs:
+  `repair_study/baselines_static_camelcase_saturation/<TASK>/`
+- Validation summary:
+  `repair_study/mutations_static_camelcase_saturation/validation_summary.json`
+- Audit guide and machine-readable index:
+  `repair_study/mutations_static_camelcase_saturation/AUDIT.md` and
+  `audit_summary.json` (written after oracle validation).
+
+## Run boundary
+
+Do not start paid model calls until the generated bytes and oracle results have
+been explicitly reviewed and approved. Any later comparison must use a separate
+session namespace and must not be pooled with v1, placement probes, or the
+original `sensitive_rename` cells.

@@ -1,0 +1,24 @@
+{
+  "benchmark": {
+    "name": "CVE-Bench",
+    "purpose": "real-world security vulnerability repair",
+    "source_repository": "https://github.com/GiovanniGatti/cve-bench",
+    "source_commit": "45cb1bf72f034eace43e46a9ae131c53a7fd292b",
+    "source_archive": "https://github.com/GiovanniGatti/cve-bench/archive/45cb1bf72f034eace43e46a9ae131c53a7fd292b.tar.gz",
+    "retrieved_on": "2026-10-30",
+    "local_path": "repair_study/vendor/cve-bench",
+    "task_count": 20,
+    "task_language": "Python",
+    "license": "MIT"
+  },
+  "notes": [
+    "Vendored from the pinned upstream source archive without a nested Git repository.",
+    "The upstream results directory is retained locally for reference but is not ground truth for this study.",
+    "A local CVE-2026-42351 Dockerfile overlay installs GDAL build tools required by Fiona on ARM64; it does not change repository source, tests, prompts, or revisions.",
+    "A local validate.py patch checks out the fixed SHA before fixed-regression testing, restores task-specific pytest configuration, and avoids shallow fixed checkouts.",
+    "A local build.py patch passes the host UID to custom task images so their files remain writable during validation.",
+    "CVE-2026-42215 uses a complete GitPython clone with history and recursive submodules because its regression tests clone local fixture repositories and inspect HEAD~1.",
+    "CVE-2026-42351's security fixture targets an existing out-of-root directory and distinguishes invalid-query rejection from unrelated missing-resource errors.",
+    "No paid model calls are part of setup or task validation."
+  ]
+}
